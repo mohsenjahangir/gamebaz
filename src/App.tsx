@@ -17,7 +17,7 @@ const App = () => {
       <GridItem hideBelow={"lg"} area="sidebar" backgroundColor={"green.300"}>
         sidebar
       </GridItem>
-      <GridItem area="main" backgroundColor={"blue.300"}>
+      <GridItem area="main">
         <GameGrid />
       </GridItem>
     </Grid>
