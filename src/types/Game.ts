@@ -8,3 +8,9 @@ export interface Game {
     metacritic: number,
     rating_top: number
 }
+
+export interface GameQuery {
+  platform: Platform | null;
+  sortOrder: string
+  searchText: string;
+}
