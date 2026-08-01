@@ -1,4 +1,5 @@
 import noImage from '@/assets/images/image-placeholder.jpg'
+
 const getCroppedImageUrl = (url: string) => {
     if (!url) return noImage
     const target = 'media/'

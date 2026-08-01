@@ -4,7 +4,7 @@ import useData from "./useData"
 
 
 const useGame = (gameQuery: GameQuery) => useData<Game>('/games',
-    { params: { platforms: gameQuery.platform?.id } })
+    { params: { platforms: gameQuery.platform?.id,ordering:gameQuery.sortOrder } })
 
 
 export default useGame
