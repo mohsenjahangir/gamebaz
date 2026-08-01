@@ -1,4 +1,4 @@
-import type { Game } from '@/hooks/useGame'
+import type { Game} from '@/types/Game'
 import getCroppedImageUrl from '@/services/imageUrl'
 import { Card, CardBody, Heading, HStack, Image } from '@chakra-ui/react'
 import IconPlatforms from './IconPlatform'

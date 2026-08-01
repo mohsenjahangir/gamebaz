@@ -1,7 +1,7 @@
 import { Grid, GridItem } from "@chakra-ui/react";
 import Navbar from "./components/layout/Navbar";
 import GameGrid from "./components/game/GameGrid";
-
+import PlatformSelector from "./components/filter/PlatformSelector";
 const App = () => {
   return (
     <Grid
@@ -17,7 +17,8 @@ const App = () => {
       <GridItem hideBelow={"lg"} area="sidebar" backgroundColor={"green.300"}>
         sidebar
       </GridItem>
-      <GridItem area="main">
+      <GridItem spaceY={2} area="main" margin={4}>
+        <PlatformSelector />
         <GameGrid />
       </GridItem>
     </Grid>
