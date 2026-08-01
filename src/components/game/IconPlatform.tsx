@@ -1,5 +1,5 @@
 import type { Platform } from "@/hooks/useGame"
-import { Box, HStack, Icon } from "@chakra-ui/react"
+import { HStack, Icon } from "@chakra-ui/react"
 import type { IconType } from "react-icons"
 import { BsGlobe, BsNintendoSwitch } from "react-icons/bs"
 import { FaAndroid, FaApple, FaLinux, FaPlaystation, FaWindows, FaXbox } from "react-icons/fa"
