@@ -4,6 +4,7 @@ import { Box, HStack, Icon, SimpleGrid, Text } from "@chakra-ui/react";
 import GameCardContainer from "./GameCardContainer";
 import type { GameQuery } from "@/types/Game";
 import { GiGamepad } from "react-icons/gi";
+import GameCardSkeleton from "./GameCardSkeleton";
 
 
 interface Props {
@@ -11,28 +12,27 @@ interface Props {
 }
 
 const GameGrid = ({ gameQuery }: Props) => {
-    const { data } = useGame(gameQuery)
+    const { data, loading, error } = useGame(gameQuery)
+    const skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    if (error) return <Text color='red'>{error}</Text>
     return (
-        <>
-            <Box >
-                <HStack align="center">
-                    <Text fontWeight="bold" fontSize="3xl">
-                        Discover Games
-                    </Text>
-                    <Icon as={GiGamepad} marginTop={2} boxSize={8} />
-                </HStack>
-                <Text fontWeight={'medium'}>
-                    Find your new adventure
-                </Text>
-            </Box>
-            <SimpleGrid columns={{ sm: 1, md: 2, lg: 4, xl: 5 }} gap={5}>
-                {data.map((data) =>
-                    <GameCardContainer key={data.id}>
-                        <GameCard game={data} />
+
+        <SimpleGrid columns={{ sm: 1, md: 2, lg: 4, xl: 5 }} gap={5}>
+            {loading ?
+                skeletons.map((item) =>
+                    <GameCardContainer key={item}>
+                        <GameCardSkeleton />
                     </GameCardContainer>
-                )}
-            </SimpleGrid>
-        </>
+                )
+                :
+                data.map((item) =>
+                    <GameCardContainer key={item.id}>
+                        <GameCard game={item} />
+                    </GameCardContainer>
+                )
+            }
+        </SimpleGrid>
+
     )
 }
 export default GameGrid

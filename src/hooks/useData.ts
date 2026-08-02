@@ -6,11 +6,23 @@ interface FetchResponse<T> {
     results: T[]
 }
 const useData = (<T>(endpoint: string, requestConfig?: AxiosRequestConfig) => {
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
     const [data, setData] = useState<T[]>([])
     useEffect(() => {
-        apiClient.get<FetchResponse<T>>(endpoint,requestConfig).then(res => setData(res.data.results))
+        setLoading(true)
+        apiClient.get<FetchResponse<T>>(endpoint, requestConfig)
+            .then(res => {
+                setData(res.data.results)
+                setLoading(false)
+            })
+            .catch(err => {
+                setError(err.message)
+
+                setLoading(false)
+            })
     })
-    return { data }
+    return { data, error, loading }
 })
 
 export default useData

@@ -1,3 +1,4 @@
+import type { Genre } from "./Genre";
 import type { Platform } from "./Platform";
 
 export interface Game {
@@ -13,4 +14,5 @@ export interface GameQuery {
   platform: Platform | null;
   sortOrder: string
   searchText: string;
+  genre:Genre|null
 }

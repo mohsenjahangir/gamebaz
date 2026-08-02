@@ -15,15 +15,16 @@ const App = () => {
         lg: `'nav nav' 'sidebar main'`,
         base: `'nav' 'main'`,
       }}
-
+      spaceY={4}
+      margin={4}
     >
       <GridItem area="nav">
         <Navbar />
       </GridItem>
-      <GridItem hideBelow={"lg"} area="sidebar">
-        <GenreList />
+      <GridItem hideBelow={"lg"}  area="sidebar">
+        <GenreList onSelectGenre={(genre)=>setGameQuery({...gameQuery,genre})} />
       </GridItem>
-      <GridItem spaceY={2} area="main" margin={4}>
+      <GridItem area="main">
         <HStack>
           <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => setGameQuery({ ...gameQuery, platform })} />
           <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => setGameQuery({ ...gameQuery, sortOrder })} />
