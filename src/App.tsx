@@ -6,6 +6,7 @@ import type { GameQuery } from "./types/Game";
 import PlatformFilter from "./components/filter/PlatformFilter";
 import SortFilter from "./components/filter/SortFilter";
 import GenreList from "./components/filter/GenreList";
+import GameHead from "./components/common/GameHead";
 const App = () => {
 
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery)
@@ -21,10 +22,11 @@ const App = () => {
       <GridItem area="nav">
         <Navbar />
       </GridItem>
-      <GridItem hideBelow={"lg"}  area="sidebar">
-        <GenreList onSelectGenre={(genre)=>setGameQuery({...gameQuery,genre})} />
+      <GridItem hideBelow={"lg"} area="sidebar">
+        <GenreList selectedGenre={gameQuery.genre} onSelectGenre={(genre) => setGameQuery({ ...gameQuery, genre })} />
       </GridItem>
       <GridItem area="main">
+        <GameHead gameQuery={gameQuery}/>
         <HStack>
           <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => setGameQuery({ ...gameQuery, platform })} />
           <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => setGameQuery({ ...gameQuery, sortOrder })} />

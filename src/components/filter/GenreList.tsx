@@ -1,16 +1,18 @@
 import useGenre from '@/hooks/useGenres'
 import getCroppedImageUrl from '@/services/imageUrl'
 import type { Genre } from '@/types/Genre'
-import { Button, HStack, Image, List, Stack } from '@chakra-ui/react'
+import { Button, Heading, HStack, Image, List, Stack } from '@chakra-ui/react'
 
 
 interface Props {
     onSelectGenre: (genre: Genre | null) => void
+    selectedGenre: Genre | null
 }
-const GenreList = ({ onSelectGenre }: Props) => {
+const GenreList = ({ selectedGenre, onSelectGenre }: Props) => {
     const { data } = useGenre()
     return (
         <>
+            <Heading fontSize='2xl' mb={3}>Genres</Heading>
             <List.Root>
                 {data.map((genre) =>
                     <Stack key={genre.id} paddingY={1}>
@@ -24,8 +26,9 @@ const GenreList = ({ onSelectGenre }: Props) => {
                                 height="auto"
                                 padding={0}
                                 variant="ghost"
-                                fontSize="lg"
+                                fontSize="medium"
                                 onClick={() => onSelectGenre(genre)}
+                                fontWeight={genre.id === selectedGenre?.id ? 'bold' : 'normal'}
                             >
                                 {genre.name}
                             </Button>
