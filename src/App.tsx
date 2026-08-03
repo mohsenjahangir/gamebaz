@@ -20,13 +20,13 @@ const App = () => {
       margin={4}
     >
       <GridItem area="nav">
-        <Navbar />
+        <Navbar onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText })} />
       </GridItem>
       <GridItem hideBelow={"lg"} area="sidebar">
         <GenreList selectedGenre={gameQuery.genre} onSelectGenre={(genre) => setGameQuery({ ...gameQuery, genre })} />
       </GridItem>
       <GridItem area="main">
-        <GameHead gameQuery={gameQuery}/>
+        <GameHead gameQuery={gameQuery} />
         <HStack>
           <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => setGameQuery({ ...gameQuery, platform })} />
           <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => setGameQuery({ ...gameQuery, sortOrder })} />
