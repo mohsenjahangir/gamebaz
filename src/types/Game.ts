@@ -2,17 +2,17 @@ import type { Genre } from "./Genre";
 import type { Platform } from "./Platform";
 
 export interface Game {
-    id: number;
-    name: string;
-    background_image: string,
-    parent_platforms: { platform: Platform }[],
-    metacritic: number,
-    rating_top: number
+  id: number;
+  name: string;
+  background_image: string | null;
+  parent_platforms: { platform: Platform }[];
+  metacritic: number | null;
+  rating_top: number;
 }
 
 export interface GameQuery {
   platform: Platform | null;
-  sortOrder: string
+  sortOrder: string;
   searchText: string;
-  genre:Genre|null
+  genre: Genre | null;
 }

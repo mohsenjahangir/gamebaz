@@ -1,8 +1,11 @@
 import axios from "axios";
 
-export default axios.create({
-    baseURL: 'https://api.rawg.io/api',
-    params: {
-        key: '6fa95497718c480eb5b5619f9b730bd2'
-    }
-})
+const apiKey = import.meta.env.VITE_RAWG_API_KEY;
+
+const apiClient = axios.create({
+  baseURL: "https://api.rawg.io/api",
+  timeout: 12_000,
+  params: apiKey ? { key: apiKey } : undefined,
+});
+
+export default apiClient;

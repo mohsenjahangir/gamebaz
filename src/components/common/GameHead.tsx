@@ -1,20 +1,9 @@
-import genres from '@/data/genres'
-import type { GameQuery } from '@/types/Game';
-import type { Genre } from '@/types/Genre';
-import type { Platform } from '@/types/Platform';
-import { Heading } from '@chakra-ui/react';
-import React from 'react'
+import { Heading, HStack, Text } from "@chakra-ui/react";
+import type { GameQuery } from "@/types/Game";
 
-interface Props {
-    gameQuery: GameQuery
-
+export default function GameHead({ gameQuery }: { gameQuery: GameQuery }) {
+  const title = gameQuery.searchText.trim()
+    ? `Results for “${gameQuery.searchText.trim()}”`
+    : [gameQuery.genre?.name, gameQuery.platform?.name, "Games"].filter(Boolean).join(" ");
+  return <HStack justify="space-between" align="end" wrap="wrap" mb={4}><div><Text color="fg.muted" fontSize="xs" textTransform="uppercase" letterSpacing="widest">Discover your next favourite</Text><Heading size={{ base: "xl", md: "2xl" }} mt={1}>{title}</Heading></div>{(gameQuery.genre || gameQuery.platform || gameQuery.searchText) && <Text color="fg.muted" fontSize="xs">Filtered collection</Text>}</HStack>;
 }
-
-const GameHead = ({ gameQuery }: Props) => {
-    const head = `${gameQuery.genre?.name || ''} ${gameQuery.platform?.name || ''} Games`
-    return (
-        <Heading m={2} fontSize={'2xl'}> {head}</Heading>
-    )
-}
-
-export default GameHead

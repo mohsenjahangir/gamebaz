@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# GameBaz — Video Game Discovery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+GameBaz is a responsive game-discovery interface built with React, TypeScript, Chakra UI, and the RAWG Video Games Database API. Browse a catalogue of games, search by title, filter by genre or platform, and sort the results.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse games from the RAWG API
+- Search games by title
+- Filter by genre and platform
+- Sort by relevance, date added, name, release date, popularity, or rating
+- Responsive game-card grid
+- Loading skeletons, empty states, and request error feedback
+- Dark / light colour mode
+- Typed API models and a reusable generic data-fetching hook
+- Request cancellation with `AbortController`
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite
+- Chakra UI v3
+- Axios
+- RAWG Video Games Database API
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install dependencies:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   ```bash
+   npm install
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. Create a `.env` file in the project root and add your RAWG API key:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```env
+   VITE_RAWG_API_KEY=your_rawg_api_key_here
+   ```
 
-```
+   Get an API key from [RAWG API](https://rawg.io/apidocs). Do not commit `.env` to Git.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+3. Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```bash
+   npm run dev
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4. Create and preview a production build:
 
-```
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+## Architecture notes
+
+- `services/apiClient.ts` centralizes the RAWG API client and base URL.
+- `hooks/useData.ts` provides generic data loading, cancellation, and normalized error handling.
+- `hooks/useGame.ts` maps the current filter state into stable API request parameters.
+- `components/` contains the layout, filters, and reusable game-card UI.
+- `types/` defines the API domain models.
+
+## API key security
+
+Vite exposes variables prefixed with `VITE_` to browser code. A RAWG key used by this frontend is therefore visible to visitors; it is not a secret. Use a key with appropriate quota restrictions and monitor its usage. For a production application requiring a private key, route requests through a backend proxy. Never commit a real key to the repository.
+
+## Attribution
+
+Game metadata and artwork are provided by [RAWG](https://rawg.io/). This project is an independent portfolio project and is not affiliated with RAWG.

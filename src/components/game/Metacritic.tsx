@@ -1,14 +1,6 @@
-import { Badge } from "@chakra-ui/react"
+import { Badge } from "@chakra-ui/react";
 
-
-interface Props {
-    score: number
+export default function Metacritic({ score }: { score: number }) {
+  const colorPalette = score >= 75 ? "green" : score >= 50 ? "yellow" : "red";
+  return <Badge colorPalette={colorPalette} px={2} py={1} fontSize="xs">{score}</Badge>;
 }
-const Metacritic = ({ score }: Props) => {
-    const color = score > 70 ? 'green' : score > 60 ? 'yellow' : ''
-    return (
-        <Badge color={color} padding='4px' fontSize='14px'>{score}</Badge>
-    )
-}
-
-export default Metacritic

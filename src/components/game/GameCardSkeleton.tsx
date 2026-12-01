@@ -1,14 +1,8 @@
-import { Card, Skeleton, SkeletonText } from "@chakra-ui/react"
+import { Card, Skeleton, SkeletonText } from "@chakra-ui/react";
 
-const GameCardSkeleton = () => {
-    return (
-        <Card.Root marginTop={2} h={'full'} width={'300px'} >
-            <Skeleton height={'200px'} />
-            <Card.Body>
-                <SkeletonText />
-            </Card.Body>
-        </Card.Root >
-    )
+export default function GameCardSkeleton() {
+  return <Card.Root h="full" overflow="hidden">
+    <Skeleton height="180px" />
+    <Card.Body gap={4}><SkeletonText noOfLines={2} /><Skeleton height="18px" width="40%" /></Card.Body>
+  </Card.Root>;
 }
-
-export default GameCardSkeleton

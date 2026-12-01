@@ -1,38 +1,15 @@
+import { Box, Button, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { LuRefreshCw } from "react-icons/lu";
 import useGame from "@/hooks/useGame";
-import GameCard from "./GameCard";
-import { Box, HStack, Icon, SimpleGrid, Text } from "@chakra-ui/react";
-import GameCardContainer from "./GameCardContainer";
 import type { GameQuery } from "@/types/Game";
-import { GiGamepad } from "react-icons/gi";
+import GameCard from "./GameCard";
+import GameCardContainer from "./GameCardContainer";
 import GameCardSkeleton from "./GameCardSkeleton";
 
-
-interface Props {
-    gameQuery: GameQuery
+export default function GameGrid({ gameQuery }: { gameQuery: GameQuery }) {
+  const { data, loading, error } = useGame(gameQuery);
+  if (error) return <VStack py={14} gap={3}><Text color="red.500" fontWeight="semibold">Could not load the game catalogue</Text><Text color="fg.muted" textAlign="center" maxW="520px">{error}</Text><Button variant="outline" onClick={() => window.location.reload()}><LuRefreshCw /> Retry</Button></VStack>;
+  if (loading) return <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>{Array.from({ length: 12 }, (_, index) => <GameCardContainer key={index}><GameCardSkeleton /></GameCardContainer>)}</SimpleGrid>;
+  if (!data.length) return <Box py={16} textAlign="center"><Text fontSize="3xl" mb={2}>🎮</Text><Text fontWeight="semibold">No games found</Text><Text color="fg.muted" fontSize="sm">Try another search or remove one of the filters.</Text></Box>;
+  return <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>{data.map((game) => <GameCardContainer key={game.id}><GameCard game={game} /></GameCardContainer>)}</SimpleGrid>;
 }
-
-const GameGrid = ({ gameQuery }: Props) => {
-    const { data, loading, error } = useGame(gameQuery)
-    const skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-    if (error) return <Text color='red'>{error}</Text>
-    return (
-
-        <SimpleGrid columns={{ sm: 1, md: 2, lg: 4, xl: 5 }} gap={5}>
-            {loading ?
-                skeletons.map((item) =>
-                    <GameCardContainer key={item}>
-                        <GameCardSkeleton />
-                    </GameCardContainer>
-                )
-                :
-                data.map((item) =>
-                    <GameCardContainer key={item.id}>
-                        <GameCard game={item} />
-                    </GameCardContainer>
-                )
-            }
-        </SimpleGrid>
-
-    )
-}
-export default GameGrid

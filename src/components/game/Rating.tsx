@@ -1,26 +1,22 @@
-import { HStack, Image, RatingGroup, type ImageProps } from '@chakra-ui/react'
-import meh from '@/assets/images/meh.png'
-import bullEye from '@/assets/images/bullsEye.png'
-import thumbsUp from '@/assets/images/thumbsUp.png'
-interface Props {
-    topRate: number
-}
-const Rating = ({ topRate }: Props) => {
-    const color = topRate > 4 ? 'orange' : topRate > 3 ? 'yellow' : 'red'
-    const EmojiMap:{[key:number]:ImageProps}={
-        3:{src:meh,alt:'meh'},
-        4:{src:bullEye,alt:'bullEye'},
-        5:{src:thumbsUp,alt:'thumbsUp'}
-    }
-    return (
-        <HStack margin-bottom: auto>
-            <RatingGroup.Root colorPalette={color} readOnly count={5} defaultValue={topRate} size="sm">
-                <RatingGroup.HiddenInput />
-                <RatingGroup.Control />
-            </RatingGroup.Root>
-            <Image boxSize='33px' {...EmojiMap[topRate]}/>
-        </HStack>
-    )
-}
+import { HStack, Image, RatingGroup, type ImageProps } from "@chakra-ui/react";
+import meh from "@/assets/images/meh.png";
+import bullEye from "@/assets/images/bullsEye.png";
+import thumbsUp from "@/assets/images/thumbsUp.png";
 
-export default Rating
+const emojiMap: Record<number, ImageProps> = {
+  3: { src: meh, alt: "Average rating" },
+  4: { src: bullEye, alt: "Good rating" },
+  5: { src: thumbsUp, alt: "Excellent rating" },
+};
+
+export default function Rating({ topRate }: { topRate: number }) {
+  const colorPalette = topRate > 4 ? "orange" : topRate > 3 ? "yellow" : "red";
+  const emoji = emojiMap[topRate];
+  return <HStack mt="auto" gap={2}>
+    <RatingGroup.Root colorPalette={colorPalette} readOnly count={5} value={topRate} size="sm">
+      <RatingGroup.HiddenInput />
+      <RatingGroup.Control />
+    </RatingGroup.Root>
+    {emoji && <Image boxSize="30px" {...emoji} />}
+  </HStack>;
+}
