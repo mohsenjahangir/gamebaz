@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios, { type AxiosRequestConfig } from "axios";
 import apiClient from "@/services/apiClient";
 
@@ -15,6 +15,8 @@ function getErrorMessage(error: unknown): string {
 
 export default function useData<T>(endpoint: string, requestConfig?: AxiosRequestConfig) {
   const [state, setState] = useState<DataState<T>>({ data: [], loading: true, error: null });
+  const [requestVersion, setRequestVersion] = useState(0);
+  const refetch = useCallback(() => setRequestVersion((version) => version + 1), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -45,7 +47,7 @@ export default function useData<T>(endpoint: string, requestConfig?: AxiosReques
     }
     void load();
     return () => controller.abort();
-  }, [endpoint, requestConfig]);
+  }, [endpoint, requestConfig, requestVersion]);
 
-  return state;
+  return { ...state, refetch };
 }
