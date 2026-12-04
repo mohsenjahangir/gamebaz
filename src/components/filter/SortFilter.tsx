@@ -4,7 +4,6 @@ import { GrSort } from "react-icons/gr";
 interface Props { onSelectSort: (sortOrder: string) => void; selectedOrder: string; }
 const sortOrders = [
   { value: "", label: "Featured" },
-  { value: "-added", label: "Recently added" },
   { value: "name", label: "Name A–Z" },
   { value: "-released", label: "Newest releases" },
 ];
