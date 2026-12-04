@@ -1,28 +1,20 @@
 import type { Game } from "@/types/Game";
-import { Badge, Card, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
-import { LuExternalLink } from "react-icons/lu";
-
+import { Badge, Box, Card, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
+import { LuArrowUpRight } from "react-icons/lu";
 export default function GameCard({ game }: { game: Game }) {
-  return <Card.Root h="full" overflow="hidden" bg="bg.panel" borderWidth="1px" borderColor="border.subtle"
-    transition="transform .2s, box-shadow .2s" _hover={{ transform: "translateY(-4px)", shadow: "lg" }}>
-    <Image src={game.background_image} alt={`${game.name} game artwork`} aspectRatio="16 / 9" objectFit="cover" loading="lazy" />
-    <Card.Body gap={3}>
-      <HStack justify="space-between" align="center" wrap="wrap">
-        <Badge colorPalette="blue" variant="subtle">{game.genre || "Free to play"}</Badge>
-        <Text color="fg.muted" fontSize="xs">{game.platform}</Text>
-      </HStack>
-      <Heading size="md" lineClamp={2} minH="2.8em">{game.name}</Heading>
-      <Text color="fg.muted" fontSize="sm" lineClamp={2}>{game.short_description}</Text>
-      <HStack justify="space-between" mt="auto" pt={2}>
-        <VStack align="start" gap={0}>
-          <Text color="fg.muted" fontSize="2xs">PUBLISHED BY</Text>
-          <Text fontSize="xs" fontWeight="semibold" lineClamp={1}>{game.publisher || "Independent"}</Text>
-        </VStack>
-        <a href={game.game_url} target="_blank" rel="noreferrer" aria-label={`View ${game.name}`}
-          style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600 }}>
-          Play <LuExternalLink />
-        </a>
-      </HStack>
+  return <Card.Root className="game-card" h="full" overflow="hidden" bg="bg.panel" borderWidth="1px" borderColor="border.subtle">
+    <Box className="game-artwork" position="relative" overflow="hidden">
+      <Image src={game.background_image} alt={game.name + " game artwork"} aspectRatio="16 / 9" objectFit="cover" loading="lazy" width="100%"/>
+      <Box className="artwork-overlay" position="absolute" inset={0}/>
+      <Badge className="artwork-genre" position="absolute" left={3} top={3} colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>{game.genre || "Free to play"}</Badge>
+    </Box>
+    <Card.Body gap={3} p={4}>
+      <HStack justify="space-between" align="center" gap={2}><Heading size="md" lineClamp={2} minH="2.8em" letterSpacing="tight">{game.name}</Heading><Badge colorPalette="gray" variant="outline" flexShrink={0} fontSize="2xs">{game.platform}</Badge></HStack>
+      <Text className="game-description" color="fg.muted" fontSize="sm" lineClamp={2}>{game.short_description}</Text>
+      <Box mt="auto" pt={3} borderTopWidth="1px" borderColor="border.subtle"><HStack justify="space-between" align="center" gap={2}>
+        <VStack align="start" gap={1} minW={0}><Text color="fg.muted" fontSize="2xs" letterSpacing="wider">PUBLISHER</Text><Text fontSize="xs" fontWeight="semibold" lineClamp={1}>{game.publisher || "Independent studio"}</Text></VStack>
+        <a className="game-play-link" href={game.game_url} target="_blank" rel="noreferrer" aria-label={"Open " + game.name + " game page"}>Explore <LuArrowUpRight/></a>
+      </HStack></Box>
     </Card.Body>
   </Card.Root>;
 }
