@@ -4,10 +4,14 @@ import type { Platform } from "./Platform";
 export interface Game {
   id: number;
   name: string;
-  background_image: string | null;
-  parent_platforms: { platform: Platform }[];
-  metacritic: number | null;
-  rating_top: number;
+  background_image: string;
+  genre: string;
+  platform: string;
+  publisher: string;
+  developer: string;
+  release_date: string;
+  game_url: string;
+  short_description: string;
 }
 
 export interface GameQuery {

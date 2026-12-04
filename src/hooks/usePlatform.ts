@@ -1,8 +1,10 @@
-import { useMemo } from "react";
-import useData from "./useData";
 import type { Platform } from "@/types/Platform";
 
+const platforms: Platform[] = [
+  { id: 1, name: "PC", slug: "pc" },
+  { id: 2, name: "Browser", slug: "browser" },
+];
+
 export default function usePlatform() {
-  const requestConfig = useMemo(() => ({ params: { page_size: 20 } }), []);
-  return useData<Platform>("/platforms", requestConfig);
+  return { data: platforms, loading: false, error: null };
 }

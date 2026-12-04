@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Box, Button, Grid, GridItem, HStack, Text } from "@chakra-ui/react";
-import { LuGamepad2, LuX, LuSparkles } from "react-icons/lu";
+import { LuGamepad2, LuX, LuSparkles, LuGlobe2 } from "react-icons/lu";
 import Navbar from "./components/layout/Navbar";
 import GameGrid from "./components/game/GameGrid";
 import type { GameQuery } from "./types/Game";
@@ -22,22 +22,25 @@ export default function App() {
     <Box minH="100vh" bg="bg.canvas" color="fg">
       <Box maxW="1600px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
         <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
-        <Box mt={{ base: 7, md: 10 }} mb={6}>
-          <HStack gap={2} mb={3}>
-            <Badge colorPalette="blue" variant="subtle" borderRadius="full" px={3} py={1}>THE GAME DISCOVERY HUB</Badge>
-            <HStack color="fg.muted" gap={1} fontSize="xs"><LuSparkles /><Text>Find your next favourite</Text></HStack>
+        <Box mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
+          bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 8, md: 12 }}>
+          <Box position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
+          <HStack gap={2} mb={4} position="relative">
+            <Badge colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>LIVE GAME CATALOGUE</Badge>
+            <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe2 /><Text>Free-to-play discovery</Text></HStack>
           </HStack>
-          <Text fontSize={{ base: "2xl", md: "4xl" }} fontWeight="bold" letterSpacing="tight" lineHeight="1.08">
-            Your next great game <Text as="span" color="blue.500">starts here.</Text>
+          <Text fontSize={{ base: "3xl", md: "5xl" }} fontWeight="bold" letterSpacing="tight" lineHeight="1.05" maxW="700px" position="relative">
+            Find your next <Text as="span" color="#9bd1ff">world to explore.</Text>
           </Text>
-          <Text color="fg.muted" mt={2} maxW="620px" fontSize={{ base: "sm", md: "md" }}>
-            Explore thousands of games, compare ratings, and narrow the catalogue by genre and platform.
+          <Text opacity=".78" mt={3} maxW="560px" fontSize={{ base: "sm", md: "md" }} position="relative">
+            Explore a live catalogue of free-to-play PC and browser games. Search, compare genres and discover your next obsession.
           </Text>
+          <HStack mt={6} gap={2} fontSize="xs" opacity=".8" position="relative"><LuSparkles /><Text>Curated discovery · Fresh catalogue · No account required</Text></HStack>
         </Box>
         <Grid templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
           <GridItem hideBelow="lg">
             <Box position="sticky" top="24px">
-              <HStack mb={4}><LuGamepad2 /><Text fontWeight="bold">Browse genres</Text></HStack>
+              <HStack mb={4}><LuGamepad2 /><Text fontWeight="bold">Explore genres</Text></HStack>
               <GenreList selectedGenre={gameQuery.genre} onSelectGenre={(genre) => updateQuery({ genre })} />
             </Box>
           </GridItem>
@@ -61,7 +64,7 @@ export default function App() {
         </Grid>
         <Box as="footer" borderTopWidth="1px" borderColor="border.subtle" mt={12} pt={5} display="flex" justifyContent="space-between" flexWrap="wrap" gap={2}>
           <Text fontSize="xs" color="fg.muted">GameBaz · Discover games worth playing</Text>
-          <Text fontSize="xs" color="fg.muted">Game catalogue powered by RAWG</Text>
+          <Text fontSize="xs" color="fg.muted">Game data by <a href="https://www.freetogame.com/" target="_blank" rel="noreferrer">FreeToGame</a></Text>
         </Box>
       </Box>
     </Box>
