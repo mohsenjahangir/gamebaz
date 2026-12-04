@@ -27,7 +27,7 @@ export default function App() {
           <Box position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
           <HStack gap={2} mb={4} position="relative">
             <Badge colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>LIVE GAME CATALOGUE</Badge>
-            <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe2 /><Text>Free-to-play discovery</Text></HStack>
+            <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe /><Text>Free-to-play discovery</Text></HStack>
           </HStack>
           <Text fontSize={{ base: "3xl", md: "5xl" }} fontWeight="bold" letterSpacing="tight" lineHeight="1.05" maxW="700px" position="relative">
             Find your next <Text as="span" color="#9bd1ff">world to explore.</Text>
