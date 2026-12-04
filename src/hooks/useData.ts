@@ -25,9 +25,19 @@ export default function useData<T>(endpoint: string, requestConfig?: AxiosReques
           ...requestConfig,
           signal: controller.signal,
         });
-        const payload = Array.isArray(response.data) ? response.data : response.data.results;
+        const payload: T[] = Array.isArray(response.data)
+          ? response.data
+          : (response.data as { results: T[] }).results;
         if (!Array.isArray(payload)) throw new Error("The game service returned an unexpected response.");
-        setState({ data: payload, loading: false, error: null });
+        const normalized = payload.map((entry) => {
+          const item = entry as Record<string, unknown>;
+          return {
+            ...item,
+            name: item.name ?? item.title,
+            background_image: item.background_image ?? item.thumbnail,
+          } as T;
+        });
+        setState({ data: normalized, loading: false, error: null });
       } catch (error) {
         if (controller.signal.aborted) return;
         setState((current) => ({ ...current, loading: false, error: getErrorMessage(error) }));
