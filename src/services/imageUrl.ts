@@ -1,10 +1,4 @@
-import noImage from '@/assets/images/image-placeholder.jpg'
+import noImage from "@/assets/images/image-placeholder.jpg";
 
-const getCroppedImageUrl = (url: string) => {
-    if (!url) return noImage
-    const target = 'media/'
-    const index = url.indexOf(target) + target.length;
-    return url.slice(0, index) + 'crop/600/400/' + url.slice(index)
-}
-
-export default getCroppedImageUrl
+const getCroppedImageUrl = (url: string) => url || noImage;
+export default getCroppedImageUrl;
