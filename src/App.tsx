@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <Box className="gamebaz-shell" minH="100vh" bg="bg.canvas" color="fg">
-      <Box maxW="1600px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
+      <Box maxW="1760px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
         <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
         <Box className="gamebaz-hero" mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
           bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 8, md: 12 }}>
