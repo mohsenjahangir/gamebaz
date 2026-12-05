@@ -19,10 +19,10 @@ export default function App() {
   const hasFilters = Boolean(gameQuery.platform || gameQuery.genre || gameQuery.searchText || gameQuery.sortOrder);
 
   return (
-    <Box minH="100vh" bg="bg.canvas" color="fg">
+    <Box className="gamebaz-shell" minH="100vh" bg="bg.canvas" color="fg">
       <Box maxW="1600px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
         <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
-        <Box mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
+        <Box className="gamebaz-hero" mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
           bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 8, md: 12 }}>
           <Box position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
           <HStack gap={2} mb={4} position="relative">
@@ -37,7 +37,7 @@ export default function App() {
           </Text>
           <HStack mt={6} gap={2} fontSize="xs" opacity=".8" position="relative"><LuSparkles /><Text>Curated discovery · Fresh catalogue · No account required</Text></HStack>
         </Box>
-        <Grid templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
+        <Grid className="gamebaz-layout" templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
           <GridItem hideBelow="lg">
             <Box position="sticky" top="24px">
               <HStack mb={4}><LuGamepad2 /><Text fontWeight="bold">Explore genres</Text></HStack>
