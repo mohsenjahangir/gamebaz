@@ -20,7 +20,7 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
     <Text color="fg.muted" textAlign="center" maxW="520px">{error}</Text>
     <Button variant="outline" onClick={refetch}><LuRefreshCw /> Retry</Button>
   </VStack>;
-  if (loading) return <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>
+  if (loading) return <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4, "2xl": 5 }} gap={5}>
     {Array.from({ length: 12 }, (_, index) => <GameCardContainer key={index}><GameCardSkeleton /></GameCardContainer>)}
   </SimpleGrid>;
   if (!data.length) return <Box py={16} textAlign="center">
