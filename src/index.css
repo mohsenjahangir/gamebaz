@@ -37,3 +37,21 @@ img { max-width: 100%; }
 
 .search-clear-button{display:inline-grid;place-items:center;width:27px;height:27px;border:0;border-radius:50%;background:transparent;color:var(--chakra-colors-fg-muted);cursor:pointer}
 .search-clear-button:hover{background:var(--chakra-colors-bg-muted);color:var(--chakra-colors-fg)}
+
+/* Refined product UI layer */
+#root{min-height:100vh}
+.gamebaz-shell{background:radial-gradient(ellipse at 12% 0%,rgba(59,130,246,.055),transparent 34%),var(--chakra-colors-bg-canvas)}
+.gamebaz-hero{box-shadow:0 24px 60px rgba(15,35,65,.14);border:1px solid rgba(255,255,255,.09)}
+.gamebaz-layout{align-items:start}
+.game-card{border-radius:20px!important;background:var(--chakra-colors-bg-panel)!important;box-shadow:0 5px 22px rgba(18,34,58,.045);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important}
+.game-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(18,34,58,.15)!important}
+.game-artwork{aspect-ratio:16/9;background:linear-gradient(135deg,#101827,#243b55)}
+.game-artwork img{display:block;width:100%;height:100%;object-fit:cover}
+.artwork-overlay{background:linear-gradient(180deg,rgba(8,15,28,.04),transparent 45%,rgba(8,15,28,.34))}
+.artwork-genre{backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)}
+.game-description{line-height:1.7!important}
+.game-play-link{box-shadow:0 5px 14px rgba(37,99,235,.2)}
+.game-play-link:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+.gamebaz-shell footer{font-size:12px}
+@media(max-width:640px){.gamebaz-hero{border-radius:20px!important}.game-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
