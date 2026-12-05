@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge, Box, Button, Grid, GridItem, HStack, Text } from "@chakra-ui/react";
 import { LuGamepad2, LuX, LuSparkles, LuGlobe } from "react-icons/lu";
 import Navbar from "./components/layout/Navbar";
@@ -14,6 +14,23 @@ const initialQuery: GameQuery = { platform: null, sortOrder: "", searchText: "",
 
 export default function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>(initialQuery);
+  const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
+    try {
+      const stored: unknown = JSON.parse(localStorage.getItem("gamebaz:favorites:v1") || "[]");
+      return Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+
+  useEffect(() => {
+    try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Keep favorites for this session. */ }
+  }, [favoriteIds]);
+
+  const toggleFavorite = (id: number) => {
+    setFavoriteIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  };
   const { data: genres } = useGenre();
   const updateQuery = (updates: Partial<GameQuery>) => setGameQuery((current) => ({ ...current, ...updates }));
   const hasFilters = Boolean(gameQuery.platform || gameQuery.genre || gameQuery.searchText || gameQuery.sortOrder);
@@ -53,13 +70,14 @@ export default function App() {
                 ))}
               </HStack>
             </Box>
-            <GameHead gameQuery={gameQuery} />
+            <GameHead gameQuery={gameQuery} favoritesOnly={favoritesOnly} savedCount={favoriteIds.length} />
             <HStack gap={2} wrap="wrap" mb={5}>
+              <Button size="sm" borderRadius="full" variant={favoritesOnly ? "solid" : "outline"} colorPalette={favoritesOnly ? "pink" : "gray"} onClick={() => setFavoritesOnly((value) => !value)}>♥ Saved ({favoriteIds.length})</Button>
               <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => updateQuery({ platform })} />
               <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => updateQuery({ sortOrder })} />
               {hasFilters && <Button size="sm" variant="ghost" colorPalette="gray" onClick={() => setGameQuery(initialQuery)}><LuX /> Clear filters</Button>}
             </HStack>
-            <GameGrid gameQuery={gameQuery} />
+            <GameGrid gameQuery={gameQuery} favoriteIds={favoriteIds} favoritesOnly={favoritesOnly} onToggleFavorite={toggleFavorite} />
           </GridItem>
         </Grid>
         <Box as="footer" borderTopWidth="1px" borderColor="border.subtle" mt={12} pt={5} display="flex" justifyContent="space-between" flexWrap="wrap" gap={2}>
