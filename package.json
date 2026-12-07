@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview"
   },
-  "dependencies": {
+  "dependencies": {\n    "@supabase/supabase-js": "^2.57.0",
     "@chakra-ui/react": "^3.36.1",
     "@emotion/react": "^11.14.0",
     "axios": "^1.19.0",
