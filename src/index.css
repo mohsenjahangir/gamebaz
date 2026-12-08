@@ -75,3 +75,9 @@ img { max-width: 100%; }
 @keyframes game-skeleton-shimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.game-skeleton-artwork:after{animation:none;opacity:.35;transform:none}}
 @media(max-width:640px){.game-skeleton-action-secondary{width:48px}.game-skeleton-action-primary{width:60px}}
+
+
+/* Discovery controls and responsive list mode */
+.game-page-size{height:32px;padding:0 10px;border:1px solid var(--chakra-colors-border-subtle);border-radius:999px;background:var(--chakra-colors-bg-panel);color:var(--chakra-colors-fg);font-size:12px}
+.gamebaz-shell footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.game-page-size{max-width:145px}}
