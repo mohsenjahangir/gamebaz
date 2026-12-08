@@ -23,6 +23,8 @@ export default function App() {
     }
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [pageSize, setPageSize] = useState(24);
 
   useEffect(() => {
     try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Keep favorites for this session. */ }
@@ -75,9 +77,12 @@ export default function App() {
               <Button size="sm" borderRadius="full" variant={favoritesOnly ? "solid" : "outline"} colorPalette={favoritesOnly ? "pink" : "gray"} onClick={() => setFavoritesOnly((value) => !value)}>♥ Saved ({favoriteIds.length})</Button>
               <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => updateQuery({ platform })} />
               <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => updateQuery({ sortOrder })} />
+              <Button size="sm" variant="outline" onClick={() => setViewMode((mode) => mode === "grid" ? "list" : "grid")}>{viewMode === "grid" ? "☷ List view" : "▦ Grid view"}</Button>
+              <select aria-label="Games per page" value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))} className="game-page-size"><option value={12}>12 per page</option><option value={24}>24 per page</option><option value={48}>48 per page</option></select>
+              {favoriteIds.length > 0 && <Button size="sm" variant="outline" onClick={() => { const blob = new Blob([JSON.stringify(favoriteIds, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "gamebaz-saved-games.json"; link.click(); URL.revokeObjectURL(url); }}>Export saves</Button>}
               {hasFilters && <Button size="sm" variant="ghost" colorPalette="gray" onClick={() => setGameQuery(initialQuery)}><LuX /> Clear filters</Button>}
             </HStack>
-            <GameGrid gameQuery={gameQuery} favoriteIds={favoriteIds} favoritesOnly={favoritesOnly} onToggleFavorite={toggleFavorite} />
+            <GameGrid gameQuery={gameQuery} favoriteIds={favoriteIds} favoritesOnly={favoritesOnly} onToggleFavorite={toggleFavorite} viewMode={viewMode} pageSize={pageSize} />
           </GridItem>
         </Grid>
         <Box as="footer" borderTopWidth="1px" borderColor="border.subtle" mt={12} pt={5} display="flex" justifyContent="space-between" flexWrap="wrap" gap={2}>
