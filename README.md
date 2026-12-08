@@ -11,6 +11,9 @@ A responsive game-discovery application built with React, TypeScript, Vite and C
 - Search by title
 - Filter by genre and platform
 - Sort by title and release date
+- Save favourite games locally without requiring an account
+- Personalized recommendations based on genres and platforms of saved games
+- “Surprise me” picker to choose a random game from the current catalogue
 - Responsive discovery layout and game cards
 - Loading skeletons, empty states, request errors and retry
 - Accessible controls and keyboard focus states
