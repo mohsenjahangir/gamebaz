@@ -10,7 +10,7 @@ A responsive game-discovery application built with React, TypeScript, Vite and C
 - Live catalogue of free-to-play PC and browser games
 - Search by title
 - Filter by genre and platform
-- Sort by title and release date
+- Sort by title, release date, publisher, genre and platform\n- Switch between grid and compact list views\n- Choose 12, 24 or 48 games per page\n- Export saved game IDs as a portable JSON file\n- Share game pages directly or copy their links\n- Press / to jump straight to game search
 - Save favourite games locally without requiring an account
 - Personalized recommendations based on genres and platforms of saved games
 - “Surprise me” picker to choose a random game from the current catalogue
