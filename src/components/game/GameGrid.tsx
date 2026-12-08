@@ -120,7 +120,7 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
       <Text fontSize="3xl" mb={2}>♥</Text><Text fontWeight="semibold">No saved games yet</Text>
       <Text color="fg.muted" fontSize="sm">Save games with the heart button and they will appear here.</Text>
     </Box> : <>
-      <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>
+      <SimpleGrid columns={viewMode === "list" ? 1 : { base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>
         {visibleGames.map((game) => <GameCardContainer key={game.id}><GameCard game={game} isFavorite={favoriteIds.includes(game.id)} onToggleFavorite={onToggleFavorite} /></GameCardContainer>)}
       </SimpleGrid>
       {pageCount > 1 && <HStack justify="center" align="center" gap={4} mt={8}>
