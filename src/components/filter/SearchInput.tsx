@@ -5,7 +5,7 @@ interface Props { onSearch: (searchText: string) => void }
 export default function SearchInput({ onSearch }: Props) {
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { const onKey = (event: KeyboardEvent) => { if (event.key === "/" && !event.ctrlKey && !event.metaKey && !["INPUT","TEXTAREA"].includes((event.target as HTMLElement)?.tagName || "")) { event.preventDefault(); inputRef.current?.focus(); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, []);
+  useEffect(() => { const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && document.activeElement === inputRef.current) { update(""); inputRef.current?.blur(); } else if (event.key === "/" && !event.ctrlKey && !event.metaKey && !["INPUT","TEXTAREA"].includes((event.target as HTMLElement)?.tagName || "")) { event.preventDefault(); inputRef.current?.focus(); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, []);
   function update(next: string) { setValue(next); onSearch(next.trim()); }
   function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); onSearch(value.trim()); }
   return <form onSubmit={submit} role="search">
