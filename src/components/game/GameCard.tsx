@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Game } from "@/types/Game";
 import { Badge, Box, Button, Card, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
-import { LuArrowUpRight, LuCalendarDays, LuHeart, LuInfo, LuMonitorPlay, LuX } from "react-icons/lu";
+import { LuArrowUpRight, LuCalendarDays, LuHeart, LuInfo, LuMonitorPlay, LuX, LuShare2 } from "react-icons/lu";
 
 export default function GameCard({ game, isFavorite, onToggleFavorite }: { game: Game; isFavorite: boolean; onToggleFavorite: (id: number) => void }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -31,6 +31,7 @@ export default function GameCard({ game, isFavorite, onToggleFavorite }: { game:
             </VStack>
             <HStack gap={1}>
               <Button size="xs" variant="outline" onClick={() => setDetailsOpen(true)}><LuInfo /> Details</Button>
+              <Button size="xs" variant="ghost" onClick={async () => { const url = game.game_url; try { if (navigator.share) await navigator.share({ title: game.name, url }); else { await navigator.clipboard.writeText(url); window.alert("Game link copied."); } } catch { /* User cancelled sharing. */ } }} aria-label={"Share " + game.name}><LuShare2 /></Button>
               <a className="game-play-link" href={game.game_url} target="_blank" rel="noreferrer" aria-label={"Open " + game.name + " game page"}>Explore <LuArrowUpRight/></a>
             </HStack>
           </HStack>
