@@ -6,6 +6,9 @@ const sortOrders = [
   { value: "", label: "Featured" },
   { value: "name", label: "Name A–Z" },
   { value: "-released", label: "Newest releases" },
+  { value: "publisher", label: "Publisher A–Z" },
+  { value: "genre", label: "Genre A–Z" },
+  { value: "platform", label: "Platform A–Z" },
 ];
 export default function SortFilter({ selectedOrder, onSelectSort }: Props) {
   const currentOrder = sortOrders.find((item) => item.value === selectedOrder);
