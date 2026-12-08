@@ -17,6 +17,9 @@ export default function useGame(gameQuery: GameQuery) {
       switch (gameQuery.sortOrder) {
         case "name": return a.name.localeCompare(b.name);
         case "-released": return (b.release_date || "").localeCompare(a.release_date || "");
+        case "publisher": return (a.publisher || "").localeCompare(b.publisher || "");
+        case "genre": return (a.genre || "").localeCompare(b.genre || "");
+        case "platform": return (a.platform || "").localeCompare(b.platform || "");
         default: return 0;
       }
     });
