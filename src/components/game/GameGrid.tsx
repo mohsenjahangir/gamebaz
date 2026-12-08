@@ -7,9 +7,7 @@ import GameCard from "./GameCard";
 import GameCardContainer from "./GameCardContainer";
 import GameCardSkeleton from "./GameCardSkeleton";
 
-const PAGE_SIZE = 24;
-
-export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onToggleFavorite }: { gameQuery: GameQuery; favoriteIds: number[]; favoritesOnly: boolean; onToggleFavorite: (id: number) => void }) {
+export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onToggleFavorite, viewMode, pageSize }: { gameQuery: GameQuery; favoriteIds: number[]; favoritesOnly: boolean; onToggleFavorite: (id: number) => void; viewMode: "grid" | "list"; pageSize: number }) {
   const { data: catalogue, loading, error, refetch } = useGame(gameQuery);
   const data = favoritesOnly ? catalogue.filter((game) => favoriteIds.includes(game.id)) : catalogue;
   const [page, setPage] = useState(1);
@@ -18,7 +16,7 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
   useEffect(() => {
     setPage(1);
     setPickedGame(null);
-  }, [gameQuery, favoritesOnly, favoriteIds.length]);
+  }, [gameQuery, favoritesOnly, favoriteIds.length, pageSize]);
 
   const recommendations = useMemo(() => {
     const savedGames = catalogue.filter((game) => favoriteIds.includes(game.id));
@@ -64,8 +62,8 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
     <Text color="fg.muted" fontSize="sm">Try another search or remove one of the filters.</Text>
   </Box>;
 
-  const pageCount = Math.ceil(data.length / PAGE_SIZE);
-  const visibleGames = data.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageCount = Math.ceil(data.length / pageSize);
+  const visibleGames = data.slice((page - 1) * pageSize, page * pageSize);
 
   return <Box>
     <Box mb={6} p={{ base: 4, md: 5 }} borderRadius="2xl" borderWidth="1px" borderColor="border.subtle" bg="bg.panel">
@@ -127,7 +125,7 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
       </SimpleGrid>
       {pageCount > 1 && <HStack justify="center" align="center" gap={4} mt={8}>
         <Button size="sm" variant="outline" disabled={page === 1} onClick={() => setPage((current) => Math.max(1, current - 1))}>Previous</Button>
-        <Text color="fg.muted" fontSize="sm">Page {page} of {pageCount} · {data.length} games</Text>
+        <Text color="fg.muted" fontSize="sm">Page {page} of {pageCount} · Showing {visibleGames.length} of {data.length} games</Text>
         <Button size="sm" variant="outline" disabled={page === pageCount} onClick={() => setPage((current) => Math.min(pageCount, current + 1))}>Next</Button>
       </HStack>}
     </>}
