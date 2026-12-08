@@ -72,7 +72,7 @@ export default function App() {
                 ))}
               </HStack>
             </Box>
-            <GameHead gameQuery={gameQuery} favoritesOnly={favoritesOnly} savedCount={favoriteIds.length} />
+            <GameHead gameQuery={gameQuery} favoritesOnly={favoritesOnly} savedCount={favoriteIds.length} />\n            {hasFilters && <Text fontSize="xs" color="fg.muted" mb={3} aria-live="polite">Active filters: {[gameQuery.searchText && "Search", gameQuery.genre?.name, gameQuery.platform?.name, gameQuery.sortOrder && "Sorted"].filter(Boolean).length} · Press Esc in search to clear it</Text>}
             <HStack gap={2} wrap="wrap" mb={5}>
               <Button size="sm" borderRadius="full" variant={favoritesOnly ? "solid" : "outline"} colorPalette={favoritesOnly ? "pink" : "gray"} onClick={() => setFavoritesOnly((value) => !value)}>♥ Saved ({favoriteIds.length})</Button>
               <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => updateQuery({ platform })} />
