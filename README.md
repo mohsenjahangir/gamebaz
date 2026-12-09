@@ -18,6 +18,11 @@ A responsive game-discovery application built with React, TypeScript, Vite and C
 - Loading skeletons, empty states, request errors and retry
 - Accessible controls and keyboard focus states
 
+## Interactive experience
+
+- The 3D genre-world explorer uses CSS perspective and real genre artwork; selecting a world applies the matching live catalogue filter.
+- The scene is built with native CSS transforms and semantic buttons, without a WebGL runtime or extra 3D dependency.
+
 ## Stack
 
 React 19 · TypeScript · Vite · Chakra UI v3 · Axios · FreeToGame API
