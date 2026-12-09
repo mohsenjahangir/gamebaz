@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const apiClient = axios.create({
-  baseURL: "https://www.freetogame.com/api",
+  baseURL: "/api",
   timeout: 15_000,
   headers: { Accept: "application/json" },
 });
