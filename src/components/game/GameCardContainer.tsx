@@ -1,12 +1,12 @@
-import { Box } from "@chakra-ui/react"
-import { type ReactNode } from "react"
+import { Box } from "@chakra-ui/react";
+import { type ReactNode } from "react";
 
-interface Props {
-    children: ReactNode
-}
-const GameCardContainer = ({ children }: Props) => {
-    return (
-        <Box overflow='hidden' borderRadius={10}>{children}</Box>)
-}
+interface Props { children: ReactNode }
 
-export default GameCardContainer
+const GameCardContainer = ({ children }: Props) => (
+  <Box className="game-card-container" borderRadius="xl" minW={0}>
+    {children}
+  </Box>
+);
+
+export default GameCardContainer;
