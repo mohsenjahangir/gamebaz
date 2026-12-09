@@ -52,7 +52,7 @@ export default function App() {
             <Text opacity=".78" mt={3} maxW="520px" fontSize={{ base: "sm", md: "md" }}>
               Search a live catalogue of free-to-play PC and browser games. Filter by genre or platform, save your favourites, and find something worth playing.
             </Text>
-            <HStack mt={5} gap={2} fontSize="xs" opacity=".8"><LuSparkles /><Text>417 games · Genre and platform filters · Personal saves</Text></HStack>
+            <HStack mt={5} gap={2} fontSize="xs" opacity=".8"><LuSparkles /><Text>Free-to-play catalogue · Genre and platform filters · Personal saves</Text></HStack>
           </Box>
           {genres[1] && (
             <Box
@@ -63,7 +63,7 @@ export default function App() {
             >
               <span className="gamebaz-feature-kicker">START SOMEWHERE</span>
               <strong>{genres[1].name}</strong>
-              <span className="gamebaz-feature-caption">A popular place to begin</span>
+              <span className="gamebaz-feature-caption">Explore fast-paced worlds</span>
               <Button size="sm" borderRadius="full" colorPalette="blue" onClick={() => updateQuery({ genre: genres[1] })}>
                 Explore {genres[1].name} <LuGamepad2 />
               </Button>
