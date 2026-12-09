@@ -9,7 +9,6 @@ import SortFilter from "./components/filter/SortFilter";
 import GenreList from "./components/filter/GenreList";
 import GameHead from "./components/common/GameHead";
 import useGenre from "./hooks/useGenres";
-import GenreShowcase from "./components/game/GenreShowcase";
 
 const initialQuery: GameQuery = { platform: null, sortOrder: "", searchText: "", genre: null };
 
@@ -55,8 +54,6 @@ export default function App() {
           </Text>
           <HStack mt={6} gap={2} fontSize="xs" opacity=".8" position="relative"><LuSparkles /><Text>Curated discovery · Fresh catalogue · No account required</Text></HStack>
         </Box>
-
-        <GenreShowcase genres={genres} selectedGenre={gameQuery.genre} onSelectGenre={(genre) => updateQuery({ genre })} />
 
         <Grid className="gamebaz-layout" templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
           <GridItem hideBelow="lg">
