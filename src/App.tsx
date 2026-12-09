@@ -39,20 +39,36 @@ export default function App() {
     <Box className="gamebaz-shell" minH="100vh" bg="bg.canvas" color="fg">
       <Box maxW="1760px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
         <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
-        <Box className="gamebaz-hero" mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
-          bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 8, md: 12 }}>
-          <Box className="gamebaz-hero-art" position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
-          <HStack gap={2} mb={4} position="relative">
-            <Badge colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>LIVE GAME CATALOGUE</Badge>
-            <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe /><Text>Free-to-play discovery</Text></HStack>
-          </HStack>
-          <Text fontSize={{ base: "3xl", md: "5xl" }} fontWeight="bold" letterSpacing="tight" lineHeight="1.05" maxW="700px" position="relative">
-            Find your next <Text as="span" color="#9bd1ff">world to explore.</Text>
-          </Text>
-          <Text opacity=".78" mt={3} maxW="560px" fontSize={{ base: "sm", md: "md" }} position="relative">
-            Explore a live catalogue of free-to-play PC and browser games. Search, compare genres and discover your next obsession.
-          </Text>
-          <HStack mt={6} gap={2} fontSize="xs" opacity=".8" position="relative"><LuSparkles /><Text>Curated discovery · Fresh catalogue · No account required</Text></HStack>
+        <Box className="gamebaz-hero" mt={{ base: 6, md: 8 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
+          bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 7, md: 9 }}>
+          <Box className="gamebaz-hero-copy" position="relative">
+            <HStack gap={2} mb={4}>
+              <Badge colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>LIVE GAME CATALOGUE</Badge>
+              <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe /><Text>Free-to-play discovery</Text></HStack>
+            </HStack>
+            <Text fontSize={{ base: "3xl", md: "5xl" }} fontWeight="bold" letterSpacing="tight" lineHeight="1.05" maxW="620px">
+              Find your next <Text as="span" color="#9bd1ff">world to explore.</Text>
+            </Text>
+            <Text opacity=".78" mt={3} maxW="520px" fontSize={{ base: "sm", md: "md" }}>
+              Search a live catalogue of free-to-play PC and browser games. Filter by genre or platform, save your favourites, and find something worth playing.
+            </Text>
+            <HStack mt={5} gap={2} fontSize="xs" opacity=".8"><LuSparkles /><Text>417 games · Genre and platform filters · Personal saves</Text></HStack>
+          </Box>
+          {genres[1] && (
+            <Box
+              className="gamebaz-hero-feature"
+              role="group"
+              aria-label={`Featured genre: ${genres[1].name}`}
+              style={{ backgroundImage: `linear-gradient(180deg,rgba(7,13,23,.08),rgba(7,13,23,.82)),url("${genres[1].image_background}")` }}
+            >
+              <span className="gamebaz-feature-kicker">START SOMEWHERE</span>
+              <strong>{genres[1].name}</strong>
+              <span className="gamebaz-feature-caption">A popular place to begin</span>
+              <Button size="sm" borderRadius="full" colorPalette="blue" onClick={() => updateQuery({ genre: genres[1] })}>
+                Explore {genres[1].name} <LuGamepad2 />
+              </Button>
+            </Box>
+          )}
         </Box>
 
         <Grid className="gamebaz-layout" templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
