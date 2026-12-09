@@ -1,42 +1,4 @@
 /* GameBaz motion system: restrained depth, real content first. */
-.genre-showcase{margin:26px 0 30px;padding:24px 0 20px;border-top:1px solid var(--chakra-colors-border-subtle);border-bottom:1px solid var(--chakra-colors-border-subtle)}
-.genre-showcase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
-.genre-showcase-heading h2{margin:6px 0 4px;font-size:clamp(20px,2.4vw,27px);letter-spacing:-.035em}
-.genre-showcase-heading p{margin:0}
-.genre-showcase-eyebrow{font-size:9px;font-weight:800;letter-spacing:.18em;color:#6497d3}
-.genre-showcase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;perspective:1100px}
-.genre-showcase-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;aspect-ratio:1.55;padding:16px;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:17px;background-color:#17263b;background-position:center;background-size:cover;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(12,24,42,.14);transform:none;opacity:1;animation:genre-card-enter .65s cubic-bezier(.2,.7,.2,1);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,background-size .5s}
-.genre-showcase-card:nth-child(2){animation-delay:90ms}.genre-showcase-card:nth-child(3){animation-delay:180ms}.genre-showcase-card:nth-child(4){animation-delay:270ms}
-.genre-showcase-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 38%);opacity:0;transition:opacity .35s}
-.genre-showcase-card:hover,.genre-showcase-card:focus-visible{z-index:2;transform:translateY(-7px) rotateX(0) rotateY(-3deg) scale(1.025);box-shadow:0 24px 38px rgba(12,24,42,.25);border-color:rgba(160,207,255,.75)}
-.genre-showcase-card:hover::after{opacity:1}
-.genre-showcase-card.is-active{border-color:#91caff;box-shadow:0 0 0 2px rgba(95,169,240,.24),0 20px 36px rgba(12,24,42,.24)}
-.genre-showcase-number{position:absolute;top:13px;left:14px;color:rgba(255,255,255,.75);font-size:9px;letter-spacing:.15em}
-.genre-showcase-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
-.genre-showcase-card-copy strong{font-size:clamp(13px,1.3vw,17px);font-weight:750;line-height:1.1;text-shadow:0 2px 12px #0008}
-.genre-showcase-card-copy small{font-size:8px;letter-spacing:.13em;color:#d0e4fa}
-.genre-showcase-active-mark{position:absolute;right:13px;bottom:15px;display:grid;place-items:center;width:27px;height:27px;border:1px solid #ffffff65;border-radius:50%;font-size:13px;transition:transform .3s,background .3s}
-.genre-showcase-card:hover .genre-showcase-active-mark{transform:translate(2px,-2px);background:#ffffff24}
-.genre-showcase-status{margin-top:13px}
-.genre-showcase-status-dot{width:7px;height:7px;border-radius:50%;background:#61b3fa;box-shadow:0 0 12px #61b3fa;animation:status-pulse 2.2s ease-in-out infinite}
-.gamebaz-hero{animation:game-hero-enter .8s cubic-bezier(.2,.7,.2,1) both}
-.gamebaz-hero-art{transform-origin:55% 55%;animation:gamepad-float 7s ease-in-out infinite}
-.game-card{transform-style:preserve-3d;animation:game-card-enter .55s cubic-bezier(.2,.7,.2,1)}
-.game-card-container:nth-child(2) .game-card{animation-delay:55ms}.game-card-container:nth-child(3) .game-card{animation-delay:110ms}.game-card-container:nth-child(4) .game-card{animation-delay:165ms}
-.game-card:hover{transform:translateY(-7px) rotateX(1.2deg) rotateY(-1deg)}
-.game-card .game-artwork img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
-.game-card:hover .game-artwork img{transform:scale(1.075);filter:saturate(1.12)}
-.game-play-link{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
-.game-play-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px #2563eb44}
-@keyframes genre-card-enter{from{opacity:0;transform:translateY(18px) rotateX(5deg)}to{opacity:1;transform:none}}
-@keyframes game-hero-enter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes gamepad-float{0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}50%{transform:translate3d(-7px,-13px,0) rotate(4deg)}}
-@keyframes game-card-enter{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes status-pulse{0%,100%{box-shadow:0 0 0 0 #61b3fa55}50%{box-shadow:0 0 0 6px #61b3fa00}}
-@media(max-width:900px){.genre-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.genre-showcase-card{aspect-ratio:1.8}}
-@media(max-width:560px){.genre-showcase{padding:19px 0}.genre-showcase-heading{align-items:flex-start}.genre-showcase-heading p{font-size:11px}.genre-showcase-heading>button{flex-shrink:0}.genre-showcase-grid{gap:9px}.genre-showcase-card{padding:12px;border-radius:13px;aspect-ratio:1.35}.genre-showcase-card-copy strong{font-size:12px}.genre-showcase-card-copy small{font-size:7px}.genre-showcase-active-mark{right:9px;bottom:10px;width:23px;height:23px}}
-@media(prefers-reduced-motion:reduce){.genre-showcase-card,.gamebaz-hero,.gamebaz-hero-art,.game-card,.genre-showcase-status-dot{animation:none!important;transition:none!important;opacity:1;transform:none}}
-
 .game-details-backdrop{animation:game-backdrop-in .22s ease both;backdrop-filter:blur(5px)}
 .game-details-dialog{animation:game-dialog-in .32s cubic-bezier(.2,.7,.2,1) both;transform-origin:center}
 .game-page-size,.gamebaz-shell button{transition:transform .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease}
