@@ -9,7 +9,7 @@ import SortFilter from "./components/filter/SortFilter";
 import GenreList from "./components/filter/GenreList";
 import GameHead from "./components/common/GameHead";
 import useGenre from "./hooks/useGenres";
-import GenreWorldExplorer from "./components/game/GenreWorldExplorer";
+import GenreShowcase from "./components/game/GenreShowcase";
 
 const initialQuery: GameQuery = { platform: null, sortOrder: "", searchText: "", genre: null };
 
@@ -19,16 +19,14 @@ export default function App() {
     try {
       const stored: unknown = JSON.parse(localStorage.getItem("gamebaz:favorites:v1") || "[]");
       return Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [pageSize, setPageSize] = useState(24);
 
   useEffect(() => {
-    try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Keep favorites for this session. */ }
+    try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Session-only fallback. */ }
   }, [favoriteIds]);
 
   const toggleFavorite = (id: number) => {
@@ -44,7 +42,7 @@ export default function App() {
         <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
         <Box className="gamebaz-hero" mt={{ base: 8, md: 12 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
           bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 8, md: 12 }}>
-          <Box position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
+          <Box className="gamebaz-hero-art" position="absolute" right={{ base: -12, md: 12 }} top={{ base: 4, md: 0 }} opacity=".14" fontSize={{ base: "140px", md: "250px" }} lineHeight="1">🎮</Box>
           <HStack gap={2} mb={4} position="relative">
             <Badge colorPalette="blue" variant="solid" borderRadius="full" px={3} py={1}>LIVE GAME CATALOGUE</Badge>
             <HStack gap={1} fontSize="xs" opacity=".8"><LuGlobe /><Text>Free-to-play discovery</Text></HStack>
@@ -57,7 +55,9 @@ export default function App() {
           </Text>
           <HStack mt={6} gap={2} fontSize="xs" opacity=".8" position="relative"><LuSparkles /><Text>Curated discovery · Fresh catalogue · No account required</Text></HStack>
         </Box>
-        <GenreWorldExplorer genres={genres} selectedGenre={gameQuery.genre} onSelectGenre={(genre) => updateQuery({ genre })} />
+
+        <GenreShowcase genres={genres} selectedGenre={gameQuery.genre} onSelectGenre={(genre) => updateQuery({ genre })} />
+
         <Grid className="gamebaz-layout" templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
           <GridItem hideBelow="lg">
             <Box position="sticky" top="24px">
