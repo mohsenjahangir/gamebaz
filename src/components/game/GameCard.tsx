@@ -39,9 +39,9 @@ export default function GameCard({ game, isFavorite, onToggleFavorite }: { game:
       </Card.Body>
     </Card.Root>
 
-    {detailsOpen && <Box position="fixed" inset={0} zIndex={1600} bg="blackAlpha.750" display="grid" placeItems="center" p={4}
+    {detailsOpen && <Box className="game-details-backdrop" position="fixed" inset={0} zIndex={1600} bg="blackAlpha.750" display="grid" placeItems="center" p={4}
       onMouseDown={(event) => { if (event.target === event.currentTarget) setDetailsOpen(false); }}>
-      <Box role="dialog" aria-modal="true" aria-labelledby={`game-title-${game.id}`} bg="bg.panel" color="fg" borderRadius="2xl" overflow="hidden" w="full" maxW="680px" maxH="90vh" overflowY="auto" boxShadow="2xl">
+      <Box className="game-details-dialog" role="dialog" aria-modal="true" aria-labelledby={`game-title-${game.id}`} bg="bg.panel" color="fg" borderRadius="2xl" overflow="hidden" w="full" maxW="680px" maxH="90vh" overflowY="auto" boxShadow="2xl">
         <Box position="relative">
           <Image src={game.background_image} alt={game.name + " artwork"} w="100%" maxH="300px" objectFit="cover"/>
           <Button position="absolute" top={3} right={3} size="sm" variant="solid" colorPalette="gray" onClick={() => setDetailsOpen(false)} aria-label="Close game details"><LuX /></Button>
