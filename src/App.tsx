@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Badge, Box, Button, Grid, GridItem, HStack, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Grid, GridItem, HStack, Heading, Text } from "@chakra-ui/react";
 import { LuGamepad2, LuX, LuSparkles, LuGlobe, LuDices, LuHistory } from "react-icons/lu";
 import Navbar from "./components/layout/Navbar";
 import GameGrid from "./components/game/GameGrid";
