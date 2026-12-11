@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Badge, Box, Button, Grid, GridItem, HStack, Text } from "@chakra-ui/react";
-import { LuGamepad2, LuX, LuSparkles, LuGlobe } from "react-icons/lu";
+import { LuGamepad2, LuX, LuSparkles, LuGlobe, LuDices, LuHistory } from "react-icons/lu";
 import Navbar from "./components/layout/Navbar";
 import GameGrid from "./components/game/GameGrid";
 import type { GameQuery } from "./types/Game";
@@ -23,6 +23,7 @@ export default function App() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [pageSize, setPageSize] = useState(24);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => { try { const value: unknown = JSON.parse(localStorage.getItem("gamebaz:recent-searches:v1") || "[]"); return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0,5) : []; } catch { return []; } });
 
   useEffect(() => {
     try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Session-only fallback. */ }
@@ -33,12 +34,21 @@ export default function App() {
   };
   const { data: genres } = useGenre();
   const updateQuery = (updates: Partial<GameQuery>) => setGameQuery((current) => ({ ...current, ...updates }));
+  const moodPresets = [
+    { label: "Fast & competitive", hint: "Action, shooters and fighting", terms: ["shooter", "action", "fighting"] },
+    { label: "Explore & unwind", hint: "Adventure, indie and casual worlds", terms: ["adventure", "indie", "casual"] },
+    { label: "Think strategically", hint: "Strategy, RPG and puzzle games", terms: ["strategy", "rpg", "puzzle"] },
+    { label: "Build & race", hint: "Simulation, racing and sports", terms: ["simulation", "racing", "sports"] },
+  ];
+  const applyMood = (terms: string[]) => { const match = genres.find((genre) => terms.some((term) => genre.name.toLowerCase().includes(term))); if (match) updateQuery({ genre: match, searchText: "", platform: null }); };
+  const surpriseGenre = () => { if (!genres.length) return; const pool = genres.filter((genre) => genre.id !== gameQuery.genre?.id); const choice = pool[Math.floor(Math.random() * pool.length)] || genres[0]; updateQuery({ genre: choice, searchText: "", platform: null }); };
+  const handleSearch = (searchText: string) => updateQuery({ searchText });
   const hasFilters = Boolean(gameQuery.platform || gameQuery.genre || gameQuery.searchText || gameQuery.sortOrder);
 
   return (
     <Box className="gamebaz-shell" minH="100vh" bg="bg.canvas" color="fg">
       <Box maxW="1760px" mx="auto" px={{ base: 4, md: 7 }} py={{ base: 4, md: 6 }}>
-        <Navbar onSearch={(searchText) => updateQuery({ searchText })} />
+        <Navbar onSearch={handleSearch} />
         <Box className="gamebaz-hero" mt={{ base: 6, md: 8 }} mb={7} borderRadius="2xl" overflow="hidden" position="relative"
           bg="linear-gradient(115deg, #101a2b 0%, #172b46 58%, #294b68 100%)" color="white" px={{ base: 5, md: 10 }} py={{ base: 7, md: 9 }}>
           <Box className="gamebaz-hero-copy" position="relative">
@@ -69,6 +79,17 @@ export default function App() {
               </Button>
             </Box>
           )}
+        </Box>
+
+        <Box className="gamebaz-discovery-tools" mb={7}>
+          <Box className="gamebaz-mood-panel">
+            <Box><Text className="gamebaz-discovery-kicker">DISCOVER BY MOOD</Text><Heading size="lg" mt={2}>What are you in the mood for?</Heading><Text color="fg.muted" fontSize="sm" mt={2}>Choose a direction and we’ll find a genre to start with.</Text></Box>
+            <Box className="gamebaz-mood-options">
+              {moodPresets.map((mood) => <Button key={mood.label} variant="outline" className="gamebaz-mood-button" onClick={() => applyMood(mood.terms)}><Box textAlign="left"><Text fontWeight="bold" fontSize="sm">{mood.label}</Text><Text color="fg.muted" fontSize="xs">{mood.hint}</Text></Box><LuSparkles /></Button>)}
+              <Button className="gamebaz-random-genre" colorPalette="blue" onClick={surpriseGenre} disabled={!genres.length}><LuDices /> Surprise me with a genre</Button>
+            </Box>
+          </Box>
+          {recentSearches.length > 0 && <Box className="gamebaz-recent-searches" mt={4}><HStack gap={2}><LuHistory/><Text fontSize="xs" fontWeight="bold" color="fg.muted">RECENT SEARCHES</Text></HStack><HStack mt={2} gap={2} wrap="wrap">{recentSearches.map((term) => <Button key={term} size="xs" borderRadius="full" variant="subtle" onClick={() => handleSearch(term)}>{term}</Button>)}<Button size="xs" variant="ghost" onClick={() => setRecentSearches([])}>Clear history</Button></HStack></Box>}
         </Box>
 
         <Grid className="gamebaz-layout" templateColumns={{ base: "1fr", lg: "220px minmax(0, 1fr)" }} gap={{ base: 5, lg: 8 }} mt={6}>
