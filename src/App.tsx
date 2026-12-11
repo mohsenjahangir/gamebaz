@@ -21,6 +21,11 @@ export default function App() {
     } catch { return []; }
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [queueIds, setQueueIds] = useState<number[]>(() => {
+    try { const stored: unknown = JSON.parse(localStorage.getItem("gamebaz:play-queue:v1") || "[]"); return Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : []; }
+    catch { return []; }
+  });
+  const [queueOnly, setQueueOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [pageSize, setPageSize] = useState(24);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => { try { const value: unknown = JSON.parse(localStorage.getItem("gamebaz:recent-searches:v1") || "[]"); return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0,5) : []; } catch { return []; } });
@@ -29,6 +34,8 @@ export default function App() {
     try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Session-only fallback. */ }
   }, [favoriteIds]);
 
+  useEffect(() => { try { localStorage.setItem("gamebaz:play-queue:v1", JSON.stringify(queueIds)); } catch { /* Session-only fallback. */ } }, [queueIds]);
+  const toggleQueue = (id: number) => setQueueIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   const toggleFavorite = (id: number) => {
     setFavoriteIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   };
@@ -111,7 +118,9 @@ export default function App() {
             <GameHead gameQuery={gameQuery} favoritesOnly={favoritesOnly} savedCount={favoriteIds.length} />
             {hasFilters && <Text fontSize="xs" color="fg.muted" mb={3} aria-live="polite">Active filters: {[gameQuery.searchText && "Search", gameQuery.genre?.name, gameQuery.platform?.name, gameQuery.sortOrder && "Sorted"].filter(Boolean).length} · Press Esc in search to clear it</Text>}
             <HStack gap={2} wrap="wrap" mb={5}>
-              <Button size="sm" borderRadius="full" variant={favoritesOnly ? "solid" : "outline"} colorPalette={favoritesOnly ? "pink" : "gray"} onClick={() => setFavoritesOnly((value) => !value)}>♥ Saved ({favoriteIds.length})</Button>
+              <Button size="sm" borderRadius="full" variant={favoritesOnly ? "solid" : "outline"} colorPalette={favoritesOnly ? "pink" : "gray"} onClick={() => { setFavoritesOnly((value) => !value); setQueueOnly(false); }}>♥ Saved ({favoriteIds.length})</Button>
+              <Button size="sm" borderRadius="full" variant={queueOnly ? "solid" : "outline"} colorPalette={queueOnly ? "blue" : "gray"} onClick={() => { setQueueOnly((value) => !value); setFavoritesOnly(false); }}>▶ Play queue ({queueIds.length})</Button>
+              {queueIds.length > 0 && <Button size="sm" variant="ghost" onClick={() => { if (window.confirm("Clear your entire play queue?")) setQueueIds([]); }}>Clear queue</Button>}
               <PlatformFilter selectedPlatform={gameQuery.platform} onSelectPlatform={(platform) => updateQuery({ platform })} />
               <SortFilter selectedOrder={gameQuery.sortOrder} onSelectSort={(sortOrder) => updateQuery({ sortOrder })} />
               <Button size="sm" variant="outline" onClick={() => setViewMode((mode) => mode === "grid" ? "list" : "grid")}>{viewMode === "grid" ? "☷ List view" : "▦ Grid view"}</Button>
@@ -119,7 +128,7 @@ export default function App() {
               {favoriteIds.length > 0 && <Button size="sm" variant="outline" onClick={() => { const blob = new Blob([JSON.stringify(favoriteIds, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "gamebaz-saved-games.json"; link.click(); URL.revokeObjectURL(url); }}>Export saves</Button>}
               {hasFilters && <Button size="sm" variant="ghost" colorPalette="gray" onClick={() => setGameQuery(initialQuery)}><LuX /> Clear filters</Button>}
             </HStack>
-            <GameGrid gameQuery={gameQuery} favoriteIds={favoriteIds} favoritesOnly={favoritesOnly} onToggleFavorite={toggleFavorite} viewMode={viewMode} pageSize={pageSize} />
+            <GameGrid gameQuery={gameQuery} favoriteIds={favoriteIds} favoritesOnly={favoritesOnly} onToggleFavorite={toggleFavorite} queueIds={queueIds} queueOnly={queueOnly} onToggleQueue={toggleQueue} viewMode={viewMode} pageSize={pageSize} />
           </GridItem>
         </Grid>
         <Box as="footer" borderTopWidth="1px" borderColor="border.subtle" mt={12} pt={5} display="flex" justifyContent="space-between" flexWrap="wrap" gap={2}>
