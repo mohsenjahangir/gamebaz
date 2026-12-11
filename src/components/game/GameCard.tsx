@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { Game } from "@/types/Game";
 import { Badge, Box, Button, Card, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
-import { LuArrowUpRight, LuCalendarDays, LuHeart, LuInfo, LuMonitorPlay, LuX, LuShare2 } from "react-icons/lu";
+import { LuArrowUpRight, LuCalendarDays, LuHeart, LuInfo, LuMonitorPlay, LuX, LuShare2, LuListPlus } from "react-icons/lu";
 
-export default function GameCard({ game, isFavorite, onToggleFavorite }: { game: Game; isFavorite: boolean; onToggleFavorite: (id: number) => void }) {
+export default function GameCard({ game, isFavorite, onToggleFavorite, isQueued, onToggleQueue }: { game: Game; isFavorite: boolean; onToggleFavorite: (id: number) => void; isQueued: boolean; onToggleQueue: (id: number) => void }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   return <>
     <Card.Root className="game-card" h="full" overflow="hidden" bg="bg.panel" borderWidth="1px" borderColor="border.subtle">
@@ -20,6 +20,7 @@ export default function GameCard({ game, isFavorite, onToggleFavorite }: { game:
               <LuHeart fill={isFavorite ? "currentColor" : "none"} />{isFavorite ? "Saved" : "Save"}
             </Button>
             <Badge colorPalette="gray" variant="outline" fontSize="2xs">{game.platform}</Badge>
+            <Button size="xs" variant={isQueued ? "subtle" : "ghost"} colorPalette="blue" onClick={() => onToggleQueue(game.id)} aria-label={isQueued ? `Remove ${game.name} from play queue` : `Add ${game.name} to play queue`}><LuListPlus />{isQueued ? "Queued" : "Queue"}</Button>
           </VStack>
         </HStack>
         <Text className="game-description" color="fg.muted" fontSize="sm" lineClamp={2}>{game.short_description}</Text>
@@ -49,7 +50,7 @@ export default function GameCard({ game, isFavorite, onToggleFavorite }: { game:
         <Box p={{ base: 5, md: 7 }}>
           <HStack justify="space-between" align="start" gap={3} wrap="wrap">
             <Box><Badge colorPalette="blue" mb={2}>{game.genre || "Free to play"}</Badge><Heading id={`game-title-${game.id}`} size="xl">{game.name}</Heading></Box>
-            <Button size="sm" variant={isFavorite ? "solid" : "outline"} colorPalette="pink" onClick={() => onToggleFavorite(game.id)}><LuHeart fill={isFavorite ? "currentColor" : "none"}/>{isFavorite ? "Saved" : "Save game"}</Button>
+            <HStack><Button size="sm" variant={isFavorite ? "solid" : "outline"} colorPalette="pink" onClick={() => onToggleFavorite(game.id)}><LuHeart fill={isFavorite ? "currentColor" : "none"}/>{isFavorite ? "Saved" : "Save game"}</Button><Button size="sm" variant={isQueued ? "solid" : "outline"} colorPalette="blue" onClick={() => onToggleQueue(game.id)}><LuListPlus />{isQueued ? "In queue" : "Add to queue"}</Button></HStack>
           </HStack>
           <Text mt={4} color="fg.muted" lineHeight="1.8">{game.short_description || "No description is available for this game yet."}</Text>
           <SimpleGameFacts game={game} />
