@@ -7,16 +7,16 @@ import GameCard from "./GameCard";
 import GameCardContainer from "./GameCardContainer";
 import GameCardSkeleton from "./GameCardSkeleton";
 
-export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onToggleFavorite, viewMode, pageSize }: { gameQuery: GameQuery; favoriteIds: number[]; favoritesOnly: boolean; onToggleFavorite: (id: number) => void; viewMode: "grid" | "list"; pageSize: number }) {
+export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onToggleFavorite, queueIds, queueOnly, onToggleQueue, viewMode, pageSize }: { gameQuery: GameQuery; favoriteIds: number[]; favoritesOnly: boolean; onToggleFavorite: (id: number) => void; queueIds: number[]; queueOnly: boolean; onToggleQueue: (id: number) => void; viewMode: "grid" | "list"; pageSize: number }) {
   const { data: catalogue, loading, error, refetch } = useGame(gameQuery);
-  const data = favoritesOnly ? catalogue.filter((game) => favoriteIds.includes(game.id)) : catalogue;
+  const data = catalogue.filter((game) => (!favoritesOnly || favoriteIds.includes(game.id)) && (!queueOnly || queueIds.includes(game.id)));
   const [page, setPage] = useState(1);
   const [pickedGame, setPickedGame] = useState<Game | null>(null);
 
   useEffect(() => {
     setPage(1);
     setPickedGame(null);
-  }, [gameQuery, favoritesOnly, favoriteIds.length, pageSize]);
+  }, [gameQuery, favoritesOnly, queueOnly, favoriteIds.length, queueIds.length, pageSize]);
 
   const recommendations = useMemo(() => {
     const savedGames = catalogue.filter((game) => favoriteIds.includes(game.id));
@@ -118,10 +118,10 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
 
     {!data.length ? <Box py={16} textAlign="center">
       <Text fontSize="3xl" mb={2}>♥</Text><Text fontWeight="semibold">No saved games yet</Text>
-      <Text color="fg.muted" fontSize="sm">Save games with the heart button and they will appear here.</Text>
+      <Text color="fg.muted" fontSize="sm">{queueOnly ? "Add games to your play queue with the list button on each card." : "Save games with the heart button and they will appear here."}</Text>
     </Box> : <>
       <SimpleGrid columns={viewMode === "list" ? 1 : { base: 1, sm: 2, md: 3, xl: 4 }} gap={5}>
-        {visibleGames.map((game) => <GameCardContainer key={game.id}><GameCard game={game} isFavorite={favoriteIds.includes(game.id)} onToggleFavorite={onToggleFavorite} /></GameCardContainer>)}
+        {visibleGames.map((game) => <GameCardContainer key={game.id}><GameCard game={game} isFavorite={favoriteIds.includes(game.id)} onToggleFavorite={onToggleFavorite} isQueued={queueIds.includes(game.id)} onToggleQueue={onToggleQueue} /></GameCardContainer>)}
       </SimpleGrid>
       {pageCount > 1 && <HStack justify="center" align="center" gap={4} mt={8}>
         <Button size="sm" variant="outline" disabled={page === 1} onClick={() => setPage((current) => Math.max(1, current - 1))}>Previous</Button>
