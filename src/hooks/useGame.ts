@@ -7,7 +7,17 @@ export default function useGame(gameQuery: GameQuery) {
   const data = useMemo(() => {
     const search = gameQuery.searchText.trim().toLocaleLowerCase();
     return state.data.filter((game) => {
-      const matchesSearch = !search || game.name.toLocaleLowerCase().includes(search);
+      const searchableFields = [
+        game.name,
+        game.genre,
+        game.platform,
+        game.publisher,
+        game.developer,
+        game.short_description,
+      ];
+      const matchesSearch = !search || searchableFields.some((field) =>
+        (field || "").toLocaleLowerCase().includes(search)
+      );
       const matchesGenre = !gameQuery.genre || game.genre.toLocaleLowerCase() === gameQuery.genre.name.toLocaleLowerCase();
       const matchesPlatform = !gameQuery.platform ||
         (gameQuery.platform.slug === "pc" ? game.platform.toLocaleLowerCase().includes("pc") :
