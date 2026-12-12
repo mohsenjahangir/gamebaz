@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Badge, Box, Button, Grid, GridItem, HStack, Heading, Text } from "@chakra-ui/react";
 import { LuGamepad2, LuX, LuSparkles, LuGlobe, LuDices, LuHistory } from "react-icons/lu";
 import Navbar from "./components/layout/Navbar";
@@ -9,36 +9,31 @@ import SortFilter from "./components/filter/SortFilter";
 import GenreList from "./components/filter/GenreList";
 import GameHead from "./components/common/GameHead";
 import useGenre from "./hooks/useGenres";
+import { useLocalStorage, parseStringArray } from "./hooks/useLocalStorage";
+import { parseIdList, toggleId } from "./lib/games";
+import { addRecentSearch, MAX_RECENT_SEARCHES } from "./lib/recentSearches";
+
+const FAVORITES_KEY = "gamebaz:favorites:v1";
+const QUEUE_KEY = "gamebaz:play-queue:v1";
+const RECENT_KEY = "gamebaz:recent-searches:v1";
+const NO_IDS: number[] = [];
+const NO_TERMS: string[] = [];
+const parseTerms = (raw: unknown) => parseStringArray(raw).slice(0, MAX_RECENT_SEARCHES);
 
 const initialQuery: GameQuery = { platform: null, sortOrder: "", searchText: "", genre: null };
 
 export default function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>(initialQuery);
-  const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
-    try {
-      const stored: unknown = JSON.parse(localStorage.getItem("gamebaz:favorites:v1") || "[]");
-      return Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : [];
-    } catch { return []; }
-  });
+  const [favoriteIds, setFavoriteIds] = useLocalStorage<number[]>(FAVORITES_KEY, NO_IDS, parseIdList);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [queueIds, setQueueIds] = useState<number[]>(() => {
-    try { const stored: unknown = JSON.parse(localStorage.getItem("gamebaz:play-queue:v1") || "[]"); return Array.isArray(stored) ? stored.filter((id): id is number => Number.isInteger(id)) : []; }
-    catch { return []; }
-  });
+  const [queueIds, setQueueIds] = useLocalStorage<number[]>(QUEUE_KEY, NO_IDS, parseIdList);
   const [queueOnly, setQueueOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [pageSize, setPageSize] = useState(24);
-  const [recentSearches, setRecentSearches] = useState<string[]>(() => { try { const value: unknown = JSON.parse(localStorage.getItem("gamebaz:recent-searches:v1") || "[]"); return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0,5) : []; } catch { return []; } });
+  const [recentSearches, setRecentSearches] = useLocalStorage<string[]>(RECENT_KEY, NO_TERMS, parseTerms);
 
-  useEffect(() => {
-    try { localStorage.setItem("gamebaz:favorites:v1", JSON.stringify(favoriteIds)); } catch { /* Session-only fallback. */ }
-  }, [favoriteIds]);
-
-  useEffect(() => { try { localStorage.setItem("gamebaz:play-queue:v1", JSON.stringify(queueIds)); } catch { /* Session-only fallback. */ } }, [queueIds]);
-  const toggleQueue = (id: number) => setQueueIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  const toggleFavorite = (id: number) => {
-    setFavoriteIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
+  const toggleQueue = (id: number) => setQueueIds((current) => toggleId(current, id));
+  const toggleFavorite = (id: number) => setFavoriteIds((current) => toggleId(current, id));
   const { data: genres } = useGenre();
   const updateQuery = (updates: Partial<GameQuery>) => setGameQuery((current) => ({ ...current, ...updates }));
   const moodPresets = [
@@ -49,7 +44,10 @@ export default function App() {
   ];
   const applyMood = (terms: string[]) => { const match = genres.find((genre) => terms.some((term) => genre.name.toLowerCase().includes(term))); if (match) updateQuery({ genre: match, searchText: "", platform: null }); };
   const surpriseGenre = () => { if (!genres.length) return; const pool = genres.filter((genre) => genre.id !== gameQuery.genre?.id); const choice = pool[Math.floor(Math.random() * pool.length)] || genres[0]; updateQuery({ genre: choice, searchText: "", platform: null }); };
-  const handleSearch = (searchText: string) => updateQuery({ searchText });
+  const handleSearch = (searchText: string, committed = false) => {
+    updateQuery({ searchText });
+    if (committed) setRecentSearches((history) => addRecentSearch(history, searchText));
+  };
   const hasFilters = Boolean(gameQuery.platform || gameQuery.genre || gameQuery.searchText || gameQuery.sortOrder);
 
   return (
@@ -90,7 +88,7 @@ export default function App() {
 
         <Box className="gamebaz-discovery-tools" mb={7}>
           <Box className="gamebaz-mood-panel">
-            <Box><Text className="gamebaz-discovery-kicker">DISCOVER BY MOOD</Text><Heading size="lg" mt={2}>What are you in the mood for?</Heading><Text color="fg.muted" fontSize="sm" mt={2}>Choose a direction and we’ll find a genre to start with.</Text></Box>
+            <Box><Text className="gamebaz-discovery-kicker">DISCOVER BY MOOD</Text><Heading size="lg" mt={2}>What are you in the mood for?</Heading><Text color="fg.muted" fontSize="sm" mt={2}>Choose a direction and we&apos;ll find a genre to start with.</Text></Box>
             <Box className="gamebaz-mood-options">
               {moodPresets.map((mood) => <Button key={mood.label} variant="outline" className="gamebaz-mood-button" onClick={() => applyMood(mood.terms)}><Box textAlign="left"><Text fontWeight="bold" fontSize="sm">{mood.label}</Text><Text color="fg.muted" fontSize="xs">{mood.hint}</Text></Box><LuSparkles /></Button>)}
               <Button className="gamebaz-random-genre" colorPalette="blue" onClick={surpriseGenre} disabled={!genres.length}><LuDices /> Surprise me with a genre</Button>
