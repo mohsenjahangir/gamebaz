@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Badge, Box, Button, Heading, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { LuArrowUpRight, LuDices, LuHeart, LuRefreshCw, LuSparkles } from "react-icons/lu";
 import useGame from "@/hooks/useGame";
+import { getRecommendations, paginate } from "@/lib/games";
 import type { GameQuery, Game } from "@/types/Game";
 import GameCard from "./GameCard";
 import GameCardContainer from "./GameCardContainer";
@@ -9,39 +10,21 @@ import GameCardSkeleton from "./GameCardSkeleton";
 
 export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onToggleFavorite, queueIds, queueOnly, onToggleQueue, viewMode, pageSize }: { gameQuery: GameQuery; favoriteIds: number[]; favoritesOnly: boolean; onToggleFavorite: (id: number) => void; queueIds: number[]; queueOnly: boolean; onToggleQueue: (id: number) => void; viewMode: "grid" | "list"; pageSize: number }) {
   const { data: catalogue, loading, error, refetch } = useGame(gameQuery);
-  const data = catalogue.filter((game) => (!favoritesOnly || favoriteIds.includes(game.id)) && (!queueOnly || queueIds.includes(game.id)));
-  const [page, setPage] = useState(1);
-  const [pickedGame, setPickedGame] = useState<Game | null>(null);
+  const data = useMemo(
+    () => catalogue.filter((game) => (!favoritesOnly || favoriteIds.includes(game.id)) && (!queueOnly || queueIds.includes(game.id))),
+    [catalogue, favoritesOnly, favoriteIds, queueOnly, queueIds],
+  );
 
-  useEffect(() => {
-    setPage(1);
-    setPickedGame(null);
-  }, [gameQuery, favoritesOnly, queueOnly, favoriteIds.length, queueIds.length, pageSize]);
+  // Page and random pick reset whenever the view changes. Using derived state (not an effect)
+  // avoids an extra render with stale results.
+  const viewKey = JSON.stringify([gameQuery, favoritesOnly, queueOnly, pageSize]);
+  const [view, setView] = useState({ key: viewKey, page: 1, pickedGame: null as Game | null });
+  if (view.key !== viewKey) setView({ key: viewKey, page: 1, pickedGame: null });
+  const { pickedGame } = view;
+  const setPage = (update: (page: number) => number) => setView((current) => ({ ...current, page: update(current.page) }));
+  const setPickedGame = (game: Game) => setView((current) => ({ ...current, pickedGame: game }));
 
-  const recommendations = useMemo(() => {
-    const savedGames = catalogue.filter((game) => favoriteIds.includes(game.id));
-    if (!savedGames.length) return [];
-    const genreCounts = new Map<string, number>();
-    const platformCounts = new Map<string, number>();
-    savedGames.forEach((game) => {
-      const genre = game.genre?.trim().toLowerCase();
-      const platform = game.platform?.trim().toLowerCase();
-      if (genre) genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1);
-      if (platform) platformCounts.set(platform, (platformCounts.get(platform) || 0) + 1);
-    });
-    return catalogue
-      .filter((game) => !favoriteIds.includes(game.id))
-      .map((game) => {
-        const genre = game.genre?.trim().toLowerCase() || "";
-        const platform = game.platform?.trim().toLowerCase() || "";
-        const genreScore = genreCounts.get(genre) || 0;
-        const platformScore = platformCounts.get(platform) || 0;
-        return { game, score: genreScore * 3 + platformScore, reason: genreScore ? `Because you saved ${savedGames.find((saved) => saved.genre?.toLowerCase() === genre)?.name || "a similar game"}` : "Matches your platform preferences" };
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score || (b.game.release_date || "").localeCompare(a.game.release_date || ""))
-      .slice(0, 4);
-  }, [catalogue, favoriteIds]);
+  const recommendations = useMemo(() => getRecommendations(catalogue, favoriteIds), [catalogue, favoriteIds]);
 
   const chooseForMe = () => {
     const pool = catalogue.filter((game) => !favoriteIds.includes(game.id));
@@ -62,15 +45,14 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
     <Text color="fg.muted" fontSize="sm">Try another search or remove one of the filters.</Text>
   </Box>;
 
-  const pageCount = Math.ceil(data.length / pageSize);
-  const visibleGames = data.slice((page - 1) * pageSize, page * pageSize);
+  const { page, pageCount, items: visibleGames } = paginate(data, view.page, pageSize);
 
   return <Box>
     <Box mb={6} p={{ base: 4, md: 5 }} borderRadius="2xl" borderWidth="1px" borderColor="border.subtle" bg="bg.panel">
       <HStack justify="space-between" align="center" wrap="wrap" gap={3}>
         <Box>
           <HStack gap={2}><LuDices color="#3b82f6" /><Heading size="md">Play next</Heading><Badge colorPalette="purple" variant="subtle">Your pick</Badge></HStack>
-          <Text color="fg.muted" fontSize="sm" mt={1}>Can't decide? Let GameBaz choose a game from this catalogue.</Text>
+          <Text color="fg.muted" fontSize="sm" mt={1}>Can&apos;t decide? Let GameBaz choose a game from this catalogue.</Text>
         </Box>
         <Button size="sm" colorPalette="blue" borderRadius="full" onClick={chooseForMe} disabled={!catalogue.some((game) => !favoriteIds.includes(game.id))}>
           <LuSparkles /> Surprise me
@@ -94,7 +76,7 @@ export default function GameGrid({ gameQuery, favoriteIds, favoritesOnly, onTogg
     {!favoritesOnly && recommendations.length > 0 && <Box mb={7}>
       <HStack justify="space-between" mb={3} align="end">
         <Box><HStack gap={2}><LuHeart color="#ec4899" /><Heading size="md">Picked for your taste</Heading></HStack>
-          <Text color="fg.muted" fontSize="sm" mt={1}>Recommendations based on the games you've saved.</Text>
+          <Text color="fg.muted" fontSize="sm" mt={1}>Recommendations based on the games you&apos;ve saved.</Text>
         </Box>
         <Badge colorPalette="pink" variant="subtle">{recommendations.length} picks</Badge>
       </HStack>
